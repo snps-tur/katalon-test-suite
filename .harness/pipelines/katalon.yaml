@@ -1,0 +1,34 @@
+pipeline:
+  name: Katalon Suite
+  identifier: Katalon_Suite
+  projectIdentifier: genaiops
+  orgIdentifier: default
+  stages:
+    - stage:
+        name: Run Katalon
+        identifier: Run_Katalon
+        type: CI
+        spec:
+          cloneCodebase: true
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Katalon
+                  identifier: Katalon
+                  spec:
+                    image: katalonstudio/katalon:latest
+                    shell: Sh
+                    command: |
+                      katalonc -noSplash -runMode=console \
+                        -projectPath="/harness/My First Web UI Project.prj" \
+                        -retry=0 \
+                        -testSuitePath="Test Suites/Demo Test Suite" \
+                        -browserType="Chrome (headless)" \
+                        -executionProfile="default" \
+                        --config -proxy.auth.option=NO_PROXY \
+                        -proxy.system.option=NO_PROXY \
+                        -proxy.system.applyToDesiredCapabilities=true \
+                        -webui.autoUpdateDrivers=true
+                    envVariables:
+                      KATALON_API_KEY: <+secrets.getValue("KATALON_API_KEY")>
